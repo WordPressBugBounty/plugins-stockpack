@@ -19,7 +19,7 @@ class StockpackAdmin {
     /**
      * @var string plugin version
      */
-    public $version = '3.7.4';
+    public $version = '3.8.1';
 
     /**
      * Returns the *Singleton* instance of this class.
@@ -92,10 +92,12 @@ class StockpackAdmin {
         $this->settings_api->admin_init();
     }
 
-    public function register_settings_page() {
-        $capability = apply_filters( 'stockpack_settings_capability', 'upload_files' );
+    public function settings_capability() {
+        return apply_filters( 'stockpack_settings_capability', 'upload_files' );
+    }
 
-        add_options_page( __( 'StockPack', 'stockpack' ), __( 'StockPack', 'stockpack' ), $capability, 'stockpack',
+    public function register_settings_page() {
+        add_options_page( __( 'StockPack', 'stockpack' ), __( 'StockPack', 'stockpack' ), $this->settings_capability(), 'stockpack',
             array( $this, 'plugin_page' )
         );
     }

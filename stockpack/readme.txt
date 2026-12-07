@@ -1,9 +1,9 @@
 === StockPack – Stock photos and AI images from Unsplash, Adobe Stock, Freepik and more ===
 Contributors: ionut.calara
-Tags: stock images, adobe stock, magnific, unsplash, getty
+Tags: stock images, stock photos, free images, unsplash, adobe stock
 Requires at least: 4.6
 Tested up to: 7.1
-Stable tag: 3.8.0
+Stable tag: 3.8.1
 License: GPL
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -31,6 +31,12 @@ With this WordPress plugin, you will get access to a 430 million+ images from yo
 More providers will follow.
 Watermarked assets can also be used for testing as demo images.
 
+= License history: a record of every image you insert =
+
+Free images from Unsplash, Pexels and Pixabay come without an invoice. When a copyright claim letter arrives, the first thing it asks is when and where you downloaded the image, and Unsplash only shows your last 100 downloads.
+
+Since October 13, 2026 StockPack records every image you insert from WordPress, free or licensed: the download date and time, the site, the source page, the author and the license. On the Standard and Premium plans you open the list under License history in your StockPack dashboard, filter it by site, and every image in your Media Library gets a License history link in its attachment details. You can also import your earlier Adobe Stock licenses. Images inserted before October 13, 2026 are not recorded.
+
 = Freepik is now Magnific =
 
 Freepik renamed itself to Magnific in 2026. If you have a Magnific account, connect it in your StockPack dashboard and the Freepik library becomes searchable right inside your media library. Downloads use your own Magnific plan, at their prices, so StockPack never marks anything up.
@@ -56,6 +62,7 @@ It works two ways. Connect your own Magnific API key in the StockPack dashboard 
 * The cost per image is shown before you spend anything
 * Seamless WordPress integration with the media library
 * Direct download to your server
+* License history: the download date, site, source page, author and license of every image you insert
 * Automatic caption fill in to be in line with licensing requirements
 * Set custom filename prior to the upload
 * Compatible with Gutenberg, [Elementor](https://elementor.com),[Bricks](https://bricksbuilder.io/), [Divi](https://www.elegantthemes.com/gallery/divi/), [Beaver Builder](https://www.wpbeaverbuilder.com), [Visual Composer](https://visualcomposer.com), [Avada Fusion Builder](https://theme-fusion.com/products/fusion-builder), [Oxygen Builder](https://oxygenbuilder.com), [WPBakery](https://wpbakery.com/), [Thrive Themes](https://thrivethemes.com/), [Breakdance](https://breakdance.com/)
@@ -121,8 +128,14 @@ We are considering adding Google Photos, Dropbox as well as Amazon S3. Please cr
 = How do I use it? =
 There is a step by step guide available at [https://stockpack.co/about](https://stockpack.co/about)
 
-= Can I load images from my own source? =
-We are considering adding Google Photos, Dropbox as well as Amazon S3. Please create a support forum request so that we can see how much demand there is. If you already find a thread for that, please comment on it.
+= How can I prove when I downloaded a free image from Unsplash, Pexels or Pixabay? =
+StockPack records the download date and time, the site, the source page, the author and the license of every image you insert since October 13, 2026. On the Standard and Premium plans the list is under License history in your StockPack dashboard, and each image links to its record from the attachment details in the Media Library.
+
+= Does StockPack keep a record of the image licenses on my site? =
+Yes. Every image inserted with StockPack, free or licensed, gets a License history record. You can filter the list by site, which helps when you manage several sites, and import your earlier Adobe Stock licenses.
+
+= Can StockPack help me answer a copyright claim letter? =
+Claim letters usually ask when and where you downloaded the image and under which license. The License history record for the image has the download date, the source page, the author and the license, so you can answer from it. StockPack does not give legal advice.
 
 = Can I use multiple providers? =
 Yes, you are allowed to change the provider you want to use at any time. You can do that from the stockpack dashboard or from the select inside the plugin.
@@ -169,6 +182,9 @@ Privacy policy: https://stockpack.co/privacy
 When you insert an image your server fetches the file itself from the address the StockPack API returns, which is the provider's own CDN. Your browser loads result thumbnails from there as you browse.
 
 == Changelog ==
+
+= 3.8.1 =
+* Security: saving the StockPack token, validating a key, accepting provider terms and checking a license cost now require the user's capability, not only a nonce. A Subscriber can no longer replace the site's StockPack token. Reported by viethoang2508, coordinated by pnn219 and peaceba.
 
 = 3.8.0 =
 * New search filters at the top of the StockPack window: Orientation (horizontal, vertical or square) and AI images (include, exclude or only AI). Options a provider cannot do are hidden for that provider.

@@ -89,6 +89,9 @@ if ( ! class_exists( 'StockpackQuery' ) ) {
 
         public function terms() {
             check_ajax_referer( 'stockpack_terms', 'security' );
+            if ( ! current_user_can( 'upload_files' ) ) {
+                wp_send_json_error();
+            }
 
             $provider = '';
             if ( isset( $_REQUEST['provider'] ) ) {
@@ -100,6 +103,9 @@ if ( ! class_exists( 'StockpackQuery' ) ) {
 
         public function license_cost() {
             check_ajax_referer( 'stockpack_license_cost', 'security' );
+            if ( ! current_user_can( 'upload_files' ) ) {
+                wp_send_json_error();
+            }
             $media_id = '';
             if ( isset( $_REQUEST['media_id'] ) ) {
                 $media_id = sanitize_text_field( $_REQUEST['media_id'] );
@@ -164,6 +170,9 @@ if ( ! class_exists( 'StockpackQuery' ) ) {
         public function token() {
             $stockpack = StockPack::get_instance();
             check_ajax_referer( 'stockpack_token', 'security' );
+            if ( ! current_user_can( $stockpack->admin->settings_capability() ) ) {
+                wp_send_json_error();
+            }
             $token = '';
             if ( isset( $_REQUEST['token'] ) ) {
                 $token = sanitize_text_field( $_REQUEST['token'] );
@@ -176,6 +185,9 @@ if ( ! class_exists( 'StockpackQuery' ) ) {
          */
         public function validate() {
             check_ajax_referer( 'stockpack_validate', 'security' );
+            if ( ! current_user_can( StockPack::get_instance()->admin->settings_capability() ) ) {
+                wp_send_json_error();
+            }
             $key = '';
             if ( isset( $_REQUEST['key'] ) ) {
                 $key = sanitize_key( $_REQUEST['key'] );
