@@ -81,6 +81,8 @@ if ( ! class_exists( 'StockpackQuery' ) ) {
             add_action( 'wp_ajax_validate-stockpack', array( $this, 'validate' ) ); // executed when logged in
             add_action( 'wp_ajax_terms-stockpack', array( $this, 'terms' ) ); // executed when logged in
             add_action( 'wp_ajax_token-stockpack', array( $this, 'token' ) ); // executed when logged in
+            add_action( 'add_option_stockpack_basics', array( $this, 'forget_ai_prices' ) );
+            add_action( 'update_option_stockpack_basics', array( $this, 'forget_ai_prices' ) );
 
             if($this->settings->get_url_debugging_setting() ==='yes') {
                 add_action('http_api_debug', array($this, 'debug_wp_remote_post_and_get_request'), 10, 5);
@@ -476,20 +478,46 @@ if ( ! class_exists( 'StockpackQuery' ) ) {
         }
 
         private function fetch_ai_prices() {
-            $response = $this->call( 'GET', 'generate/prices' );
-            $prices   = array();
-
-            if ( isset( $response->data ) ) {
-                $prices = json_decode( wp_json_encode( $response->data ), true );
-            }
-
-            set_transient( 'stockpack_ai_prices', $prices, $prices ? DAY_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
+            $prices = $this->request_ai_prices();
 
             if ( $prices ) {
+                set_transient( 'stockpack_ai_prices', $prices, DAY_IN_SECONDS );
                 set_transient( 'stockpack_ai_wallet', $this->wallet_from( $prices ), MINUTE_IN_SECONDS );
+
+                return $prices;
             }
 
-            return $prices;
+            $this->remember_failure( 'stockpack_ai_prices', array() );
+            $this->remember_failure( 'stockpack_ai_wallet', $this->wallet_from( array() ) );
+
+            return array();
+        }
+
+        private function request_ai_prices() {
+            if ( ! StockPack::get_instance()->settings->get_api_key() ) {
+                return array();
+            }
+
+            $response = $this->call( 'GET', 'generate/prices' );
+
+            if ( ! isset( $response->data ) ) {
+                return array();
+            }
+
+            $prices = json_decode( wp_json_encode( $response->data ), true );
+
+            return is_array( $prices ) ? $prices : array();
+        }
+
+        public function forget_ai_prices() {
+            delete_transient( 'stockpack_ai_prices' );
+            delete_transient( 'stockpack_ai_wallet' );
+        }
+
+        private function remember_failure( $transient, $value ) {
+            if ( false === get_transient( $transient ) ) {
+                set_transient( $transient, $value, 15 * MINUTE_IN_SECONDS );
+            }
         }
 
         private function wallet_from( $prices ) {

@@ -3,7 +3,7 @@ Contributors: ionut.calara
 Tags: stock images, stock photos, free images, unsplash, adobe stock
 Requires at least: 4.6
 Tested up to: 7.1
-Stable tag: 3.8.1
+Stable tag: 3.8.2
 License: GPL
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -182,6 +182,10 @@ Privacy policy: https://stockpack.co/privacy
 When you insert an image your server fetches the file itself from the address the StockPack API returns, which is the provider's own CDN. Your browser loads result thumbnails from there as you browse.
 
 == Changelog ==
+
+= 3.8.2 =
+* Performance: admin-ajax requests, including the Heartbeat and AJAX calls from the front end of your site, no longer ask StockPack for AI prices. The prices load only on the StockPack settings page and where you generate or upscale images.
+* Performance: when StockPack cannot answer the price lookup, the plugin waits 15 minutes before asking again instead of asking on the next request, and saving a new token asks again right away. Sites without a StockPack token no longer ask at all.
 
 = 3.8.1 =
 * Security: saving the StockPack token, validating a key, accepting provider terms and checking a license cost now require the user's capability, not only a nonce. A Subscriber can no longer replace the site's StockPack token. Reported by viethoang2508, coordinated by pnn219 and peaceba.

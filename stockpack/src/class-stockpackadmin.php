@@ -19,7 +19,7 @@ class StockpackAdmin {
     /**
      * @var string plugin version
      */
-    public $version = '3.8.1';
+    public $version = '3.8.2';
 
     /**
      * Returns the *Singleton* instance of this class.
@@ -78,7 +78,7 @@ class StockpackAdmin {
 
         $this->settings_api = new WeDevs_Settings_API();
         // remove settings scripts as we do not use the color picker
-        if(!(isset($_GET['page']) && $_GET['page'] === 'stockpack')) {
+        if ( ! $this->is_settings_page() ) {
             remove_action('admin_enqueue_scripts', array($this->settings_api, 'admin_enqueue_scripts'));
         }
 
@@ -90,6 +90,10 @@ class StockpackAdmin {
         add_action( 'wsa_form_top_stockpack_basics', array( $this, 'credits_line' ) );
 
         $this->settings_api->admin_init();
+    }
+
+    private function is_settings_page(): bool {
+        return ! wp_doing_ajax() && isset( $_GET['page'] ) && 'stockpack' === $_GET['page'];
     }
 
     public function settings_capability() {
@@ -365,6 +369,24 @@ class StockpackAdmin {
         return $defaults;
     }
 
+    private function ai_models_field(): array {
+        $field = array(
+            'name'  => 'ai_models',
+            'label' => __( 'AI models available', 'stockpack' ),
+            'type'  => 'multicheck',
+        );
+
+        if ( ! $this->is_settings_page() ) {
+            return $field;
+        }
+
+        return $field + array(
+            'desc'    => $this->ai_models_description(),
+            'options' => $this->ai_model_options(),
+            'default' => $this->ai_model_defaults(),
+        );
+    }
+
     private function ai_models_description(): string {
         $all = count( $this->ai_models() );
 
@@ -453,14 +475,7 @@ class StockpackAdmin {
                         'Unsplash'  => 'Unsplash',
                     ],
                 ),
-                array(
-                    'name'    => 'ai_models',
-                    'label'   => __( 'AI models available', 'stockpack' ),
-                    'desc'    => $this->ai_models_description(),
-                    'options' => $this->ai_model_options(),
-                    'type'    => 'multicheck',
-                    'default' => $this->ai_model_defaults(),
-                ),
+                $this->ai_models_field(),
                 array(
                     'name'    => 'file_name_change',
                     'label'   => __( 'Enable file name change', 'stockpack' ),
